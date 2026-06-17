@@ -1,0 +1,68 @@
+---
+description: Code guidelines — simplicity and readability (team standard)
+alwaysApply: true
+---
+
+# Code Guidelines — Simplicity and Readability
+
+Goal: code must be readable and maintainable by a mid-level dev without extra explanation. If a solution is "clever" but hard to understand, prefer the simpler, more explicit version.
+
+## General principles
+
+- Choose the simplest option that solves the problem. Do not add abstractions, layers, or generalizations for hypothetical future cases (YAGNI).
+- Obvious code beats clever code. When the classic approach is more readable than the elegant one, use the classic approach.
+- Small, clear duplication is better than a confusing abstraction to avoid repeating a few lines. Do not apply DRY aggressively.
+- Before delivering code, ask: "Would a mid-level dev understand what this does and why in 30 seconds?" If not, simplify.
+
+## Naming
+
+- Names must describe what something is or does. Avoid obscure abbreviations (`usr`, `tmp2`, `flg`). Prefer slightly longer, clear names over short, ambiguous ones.
+- Functions use action verbs (`calculateDiscount`, `sendEmail`). Booleans read as questions (`isActive`, `hasPermission`).
+- Avoid generic names (`data`, `info`, `result`, `obj`) when a domain-specific name exists.
+
+## Functions and methods
+
+- Each function does one thing. If the name needs "and" (`validateAndCreate`), split it.
+- Avoid more than 3–4 parameters; group extras into a named options object.
+- Avoid deep nesting (more than 2–3 levels of `if`/`for`). Prefer early returns over long `else` chains.
+- Functions over ~40–50 lines are a signal to split — only when splits produce clear names, not just to reduce line count.
+
+## Comments
+
+- Comment **why**, not **what**. Good: `// Recalculate here because the external API does not guarantee order`. Bad: `// increment counter`.
+- No redundant comments, dead commented-out code, or stale comments.
+- Non-obvious decisions (trade-offs, workarounds, library limits) deserve a short reason.
+
+## Abstractions and architecture
+
+- Do not add interfaces, factories, or extra layers "for the future" without a concrete use case now.
+- Prefer simple composition and direct functions over heavy design patterns unless the problem truly requires them (e.g. multiple interchangeable implementations already exist).
+- Minimize layers between where data enters and where it is used. Every extra layer must justify itself.
+
+## Error handling
+
+- Never swallow errors silently (`catch {}`). Handle, log, or rethrow with a clear message.
+- Error messages should state what failed and, when possible, what to do — not just "processing error".
+- Validate inputs at system boundaries (API, forms, CLI), not everywhere in the codebase.
+
+## Style and formatting
+
+- Follow the project formatter/linter; do not invent personal style.
+- Avoid clever one-liners (chained ternaries, long method chains, complex regex without explanation). Break into named steps.
+- Avoid magic numbers and strings — extract named constants.
+- Keep one abstraction level per function: do not mix business logic with low-level details (parsing, formatting) in the same function.
+
+## Explicitly avoid
+
+- Multiple boolean parameters (`createUser(true, false, true)`). Use a named options object.
+- Dead code, unused imports, unused variables.
+- Mutating shared state without a clear need.
+- New dependencies for something solvable with a few direct lines.
+- Callback/promise nesting when `async`/`await` (or the language equivalent) is available.
+
+## Before finishing any task
+
+1. Re-read the change as if reviewing someone else's PR.
+2. Remove anything unused.
+3. Confirm names and comments still make sense after final edits.
+4. If the solution is more complex than the problem requires, simplify before delivering.
